@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADI CHACKER - Ultimate Account Checker</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Particle.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Matrix Rain -->
+    <canvas id="matrixRain"></canvas>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="float-circle circle-1"></div>
+        <div class="float-circle circle-2"></div>
+        <div class="float-circle circle-3"></div>
+        <div class="float-triangle triangle-1"></div>
+        <div class="float-triangle triangle-2"></div>
+        <div class="float-hexagon hexagon-1"></div>
+        <div class="float-hexagon hexagon-2"></div>
+    </div>
+    
+    <!-- Theme Background Animation -->
+    <div class="theme-animation">
+        <div class="theme-pulse pulse-1"></div>
+        <div class="theme-pulse pulse-2"></div>
+        <div class="theme-pulse pulse-3"></div>
+        <div class="theme-wave wave-1"></div>
+        <div class="theme-wave wave-2"></div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header with Glow -->
+        <header class="header">
+            <div class="logo-container" data-aos="fade-down" data-aos-duration="1000">
+                <div class="logo-glow-effect"></div>
+                <h1 class="logo">
+                    <span class="logo-text">ADI</span>
+                    <span class="logo-subtext">CHACKER</span>
+                    <span class="logo-version">PRO</span>
+                </h1>
+                <div class="logo-rings">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                </div>
+            </div>
+            
+            <div class="owner-display" data-aos="fade-left" data-aos-duration="1200">
+                <div class="owner-card">
+                    <div class="owner-avatar">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <div class="owner-info">
+                        <span class="owner-label">CREATOR</span>
+                        <span class="owner-name">ADIXTPY</span>
+                    </div>
+                    <div class="owner-badge">
+                        <i class="fas fa-crown"></i>
+                        <span>VIP</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-controls" data-aos="fade-down" data-aos-duration="1400">
+                <div class="control-group">
+                    <button class="control-btn audio-btn" id="soundToggle">
+                        <i class="fas fa-volume-up"></i>
+                        <span class="control-tooltip">Toggle Sound</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    
+                    <button class="control-btn theme-btn" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                        <span class="control-tooltip">Change Theme</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    
+                    <button class="control-btn animation-btn" id="animationToggle">
+                        <i class="fas fa-magic"></i>
+                        <span class="control-tooltip">Animations</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    
+                    <button class="control-btn settings-btn" id="settingsToggle">
+                        <i class="fas fa-cog"></i>
+                        <span class="control-tooltip">Settings</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+                
+                <div class="status-display">
+                    <div class="status-glow"></div>
+                    <div class="status-content">
+                        <span class="status-dot active"></span>
+                        <span class="status-text">SYSTEM: ONLINE</span>
+                        <span class="status-stats">4/4 CHECKERS ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- AI Assistant (Bottom Fixed) -->
+        <div class="ai-assistant" id="aiAssistant">
+            <div class="ai-header">
+                <div class="ai-title">
+                    <div class="ai-avatar">
+                        <i class="fas fa-robot"></i>
+                        <div class="ai-pulse"></div>
+                    </div>
+                    <div class="ai-info">
+                        <h3>ADI AI ASSISTANT</h3>
+                        <p>Ready to help you with checkers</p>
+                    </div>
+                </div>
+                <div class="ai-controls">
+                    <button class="ai-minimize" id="minimizeAI">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <button class="ai-close" id="closeAI">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="ai-body" id="aiBody">
+                <div class="ai-messages" id="aiMessages">
+                    <div class="message ai-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm ADI AI, your personal assistant for ADI CHACKER. I can help you with all checker tools, provide tips, and answer your questions about account validation!</p>
+                            <span class="message-time">Just now</span>
+                        </div>
+                    </div>
+                    
+                    <div class="message ai-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p><strong>Quick Tips:</strong></p>
+                            <ul>
+                                <li>Use Proxy for better results</li>
+                                <li>Start with 5-10 threads</li>
+                                <li>Save hits automatically</li>
+                                <li>Enable Telegram notifications</li>
+                            </ul>
+                            <span class="message-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-quick-actions">
+                    <button class="quick-btn" onclick="aiQuickAction('help paypal')">
+                        <i class="fab fa-paypal"></i> PayPal Help
+                    </button>
+                    <button class="quick-btn" onclick="aiQuickAction('check proxy')">
+                        <i class="fas fa-server"></i> Proxy Check
+                    </button>
+                    <button class="quick-btn" onclick="aiQuickAction('show stats')">
+                        <i class="fas fa-chart-bar"></i> Show Stats
+                    </button>
+                    <button class="quick-btn" onclick="aiQuickAction('tutorial')">
+                        <i class="fas fa-graduation-cap"></i> Tutorial
+                    </button>
+                </div>
+                
+                <div class="ai-input-container">
+                    <div class="ai-input-wrapper">
+                        <input type="text" id="aiInput" placeholder="Ask me anything about checkers...">
+                        <button id="sendAI" class="ai-send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <button id="aiVoice" class="ai-voice-btn">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                    <div class="ai-suggestions">
+                        <span class="suggestion" onclick="aiSuggestion('How to use PayPal checker?')">How to use PayPal checker?</span>
+                        <span class="suggestion" onclick="aiSuggestion('Best proxy settings?')">Best proxy settings?</span>
+                        <span class="suggestion" onclick="aiSuggestion('What is threading?')">What is threading?</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header" data-aos="fade-up" data-aos-duration="800">
+                <div class="dashboard-title">
+                    <h2><i class="fas fa-terminal"></i> CHECKER COMMAND CENTER</h2>
+                    <p>Advanced Multi-Checker Platform v2.5</p>
+                </div>
+                
+                <div class="global-monitor">
+                    <div class="monitor-card">
+                        <div class="monitor-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="monitor-info">
+                            <span class="monitor-value">0</span>
+                            <span class="monitor-label">Active Checks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="monitor-card">
+                        <div class="monitor-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="monitor-info">
+                            <span class="monitor-value">0</span>
+                            <span class="monitor-label">Hits Today</span>
+                        </div>
+                    </div>
+                    
+                    <div class="monitor-card">
+                        <div class="monitor-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="monitor-info">
+                            <span class="monitor-value">4</span>
+                            <span class="monitor-label">Tools Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checker Grid -->
+            <div class="checker-grid" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <!-- PayPal Checker Card -->
+                <div class="checker-card paypal-card" onclick="openCheckerModal('paypal')">
+                    <div class="card-glow"></div>
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fab fa-paypal"></i>
+                            <div class="icon-pulse"></div>
+                        </div>
+                        <div class="card-title">
+                            <h3>PAYPAL CHECKER</h3>
+                            <span class="card-status active">ACTIVE</span>
+                        </div>
+                        <div class="card-badge premium">
+                            <i class="fas fa-star"></i>
+                            PREMIUM
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <p class="card-description">
+                            Advanced PayPal account validation with multi-threading, proxy rotation, and real-time results.
+                        </p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <i class="fas fa-bolt"></i>
+                                <span>Threads: 1-20</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Proxy Support</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-clock"></i>
+                                <span>Real-time</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="action-btn primary" onclick="openCheckerModal('paypal')">
+                                <i class="fas fa-play"></i> RUN CHECKER
+                            </button>
+                            <button class="action-btn secondary" onclick="uploadComboFile('paypal')">
+                                <i class="fas fa-file-upload"></i> UPLOAD FILE
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <span class="card-hint">
+                            <i class="fas fa-lightbulb"></i> Pro tip: Use proxies for better success rate
+                        </span>
+                    </div>
+                </div>
+
+                <!-- PrimeVideo Checker Card -->
+                <div class="checker-card primevideo-card" onclick="openCheckerModal('primevideo')">
+                    <div class="card-glow"></div>
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-film"></i>
+                            <div class="icon-pulse"></div>
+                        </div>
+                        <div class="card-title">
+                            <h3>PRIMEVIDEO CHECKER</h3>
+                            <span class="card-status active">ACTIVE</span>
+                        </div>
+                        <div class="card-badge pro">
+                            <i class="fas fa-bolt"></i>
+                            PRO
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <p class="card-description">
+                            PrimeVideo account validation with Telegram notifications and bulk checking capabilities.
+                        </p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <i class="fab fa-telegram"></i>
+                                <span>Telegram Notify</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>Bulk Check</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-bell"></i>
+                                <span>Instant Alerts</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="action-btn primary" onclick="openCheckerModal('primevideo')">
+                                <i class="fas fa-play"></i> RUN CHECKER
+                            </button>
+                            <button class="action-btn secondary" onclick="uploadComboFile('primevideo')">
+                                <i class="fas fa-file-upload"></i> UPLOAD FILE
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <span class="card-hint">
+                            <i class="fas fa-lightbulb"></i> Enable Telegram for instant hit notifications
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Crunchyroll Checker Card -->
+                <div class="checker-card crunchyroll-card" onclick="openCheckerModal('crunchyroll')">
+                    <div class="card-glow"></div>
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-tv"></i>
+                            <div class="icon-pulse"></div>
+                        </div>
+                        <div class="card-title">
+                            <h3>CRUNCHYROLL CHECKER</h3>
+                            <span class="card-status active">ACTIVE</span>
+                        </div>
+                        <div class="card-badge advanced">
+                            <i class="fas fa-crown"></i>
+                            ADVANCED
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <p class="card-description">
+                            Detect premium Crunchyroll accounts with tier detection and expiration date checking.
+                        </p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Tier Detection</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Expiry Check</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-flag"></i>
+                                <span>Region Detect</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="action-btn primary" onclick="openCheckerModal('crunchyroll')">
+                                <i class="fas fa-play"></i> RUN CHECKER
+                            </button>
+                            <button class="action-btn secondary" onclick="uploadComboFile('crunchyroll')">
+                                <i class="fas fa-file-upload"></i> UPLOAD FILE
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <span class="card-hint">
+                            <i class="fas fa-lightbulb"></i> Detects premium, fan, and mega pack tiers
+                        </span>
+                    </div>
+                </div>
+
+                <!-- NovelClass Generator Card -->
+                <div class="checker-card novelclass-card" onclick="openCheckerModal('novelclass')">
+                    <div class="card-glow"></div>
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-user-plus"></i>
+                            <div class="icon-pulse"></div>
+                        </div>
+                        <div class="card-title">
+                            <h3>ACCOUNT GENERATOR</h3>
+                            <span class="card-status active">ACTIVE</span>
+                        </div>
+                        <div class="card-badge creator">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            CREATOR
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <p class="card-description">
+                            Generate NovelClass accounts in bulk with customizable settings and automated creation.
+                        </p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <i class="fas fa-robot"></i>
+                                <span>Auto Generate</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-infinity"></i>
+                                <span>Unlimited</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-download"></i>
+                                <span>Auto Save</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="action-btn primary" onclick="openCheckerModal('novelclass')">
+                                <i class="fas fa-play"></i> RUN GENERATOR
+                            </button>
+                            <button class="action-btn secondary" onclick="openSettings('novelclass')">
+                                <i class="fas fa-sliders"></i> SETTINGS
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <span class="card-hint">
+                            <i class="fas fa-lightbulb"></i> Set custom password or use random generation
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                <div class="panel-header">
+                    <h3><i class="fas fa-gamepad"></i> CONTROL PANEL</h3>
+                    <div class="panel-actions">
+                        <button class="panel-btn" id="startAll">
+                            <i class="fas fa-play-circle"></i> Start All
+                        </button>
+                        <button class="panel-btn" id="stopAll">
+                            <i class="fas fa-stop-circle"></i> Stop All
+                        </button>
+                        <button class="panel-btn" id="clearAll">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="panel-body">
+                    <div class="panel-section">
+                        <h4><i class="fas fa-sliders-h"></i> Global Settings</h4>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label class="switch">
+                                    <input type="checkbox" id="proxyToggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="setting-label">Use Proxy</span>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="switch">
+                                    <input type="checkbox" id="telegramToggle">
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="setting-label">Telegram Notify</span>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="switch">
+                                    <input type="checkbox" id="autoSaveToggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="setting-label">Auto Save Hits</span>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="switch">
+                                    <input type="checkbox" id="soundEffectsToggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="setting-label">Sound Effects</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-section">
+                        <h4><i class="fas fa-tachometer-alt"></i> Performance</h4>
+                        <div class="performance-controls">
+                            <div class="performance-item">
+                                <span>Thread Count</span>
+                                <div class="slider-container">
+                                    <input type="range" min="1" max="50" value="10" class="slider" id="threadSlider">
+                                    <span class="slider-value" id="threadValue">10</span>
+                                </div>
+                            </div>
+                            
+                            <div class="performance-item">
+                                <span>Timeout (seconds)</span>
+                                <div class="slider-container">
+                                    <input type="range" min="5" max="60" value="30" class="slider" id="timeoutSlider">
+                                    <span class="slider-value" id="timeoutValue">30</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Dashboard -->
+            <div class="results-dashboard" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="600">
+                <div class="results-header">
+                    <div class="results-title">
+                        <h3><i class="fas fa-chart-line"></i> LIVE RESULTS DASHBOARD</h3>
+                        <div class="results-stats">
+                            <span class="stat-badge success">Hits: <strong id="hitsCount">0</strong></span>
+                            <span class="stat-badge warning">Checking: <strong id="checkingCount">0</strong></span>
+                            <span class="stat-badge error">Failed: <strong id="failedCount">0</strong></span>
+                            <span class="stat-badge info">Total: <strong id="totalCount">0</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="results-controls">
+                        <button class="export-btn" onclick="exportResults()">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                        <button class="clear-btn" onclick="clearResults()">
+                            <i class="fas fa-broom"></i> Clear
+                        </button>
+                        <button class="auto-scroll-btn active" id="autoScrollToggle">
+                            <i class="fas fa-sync-alt"></i> Auto-scroll
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="results-container">
+                    <div class="results-table">
+                        <div class="table-header">
+                            <div class="table-col">Status</div>
+                            <div class="table-col">Checker</div>
+                            <div class="table-col">Account</div>
+                            <div class="table-col">Details</div>
+                            <div class="table-col">Time</div>
+                        </div>
+                        
+                        <div class="table-body" id="resultsTable">
+                            <!-- Results will be added here dynamically -->
+                            <div class="empty-results">
+                                <i class="fas fa-inbox"></i>
+                                <h4>No Results Yet</h4>
+                                <p>Run a checker to see live results here</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-sidebar">
+                        <div class="sidebar-section">
+                            <h5><i class="fas fa-history"></i> Recent Activity</h5>
+                            <div class="activity-list" id="activityList">
+                                <div class="activity-item">
+                                    <i class="fas fa-check-circle success"></i>
+                                    <span>System initialized successfully</span>
+                                    <span class="activity-time">Just now</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-section">
+                            <h5><i class="fas fa-bolt"></i> Performance</h5>
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Speed</span>
+                                    <span class="metric-value">0<span>/sec</span></span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Success Rate</span>
+                                    <span class="metric-value">0%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Avg Time</span>
+                                    <span class="metric-value">0s</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="footer-logo-text">ADI</span>
+                        <span class="footer-logo-sub">CHACKER</span>
+                    </div>
+                    <p class="footer-tagline">Advanced Account Validation Platform</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>TOOLS</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openCheckerModal('paypal')">PayPal Checker</a></li>
+                        <li><a href="#" onclick="openCheckerModal('primevideo')">PrimeVideo Checker</a></li>
+                        <li><a href="#" onclick="openCheckerModal('crunchyroll')">Crunchyroll Checker</a></li>
+                        <li><a href="#" onclick="openCheckerModal('novelclass')">Account Generator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>CONNECT</h5>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <div class="footer-info">
+                        <p><i class="fas fa-code"></i> Built with advanced JavaScript</p>
+                        <p><i class="fas fa-shield-alt"></i> Secure & Encrypted</p>
+                        <p><i class="fas fa-bolt"></i> High Performance</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 <strong>ADIXTPY</strong> | ADI CHACKER v2.5 PRO EDITION | All Rights Reserved</p>
+                <div class="footer-stats">
+                    <span><i class="fas fa-eye"></i> <span id="viewCount">1,247</span> Views</span>
+                    <span><i class="fas fa-check-circle"></i> <span id="successCount">892</span> Successes</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    
+    <!-- PayPal Checker Modal -->
+    <div class="modal" id="paypalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fab fa-paypal modal-icon"></i>
+                    <h3>PAYPAL ACCOUNT CHECKER</h3>
+                </div>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="paypalForm" class="checker-form">
+                    <div class="form-section">
+                        <h4><i class="fas fa-cog"></i> Configuration</h4>
+                        <div class="form-group">
+                            <label for="paypalAccounts">Accounts (email or email:pass)</label>
+                            <textarea id="paypalAccounts" rows="5" placeholder="Enter accounts (one per line) or upload a file..."></textarea>
+                            <div class="form-actions">
+                                <button type="button" class="upload-btn" onclick="triggerFileUpload('paypal')">
+                                    <i class="fas fa-file-upload"></i> Upload File
+                                </button>
+                                <input type="file" id="paypalFile" accept=".txt,.csv" hidden>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h4><i class="fas fa-sliders-h"></i> Settings</h4>
+                        <div class="settings-grid">
+                            <div class="setting">
+                                <label for="paypalThreads">Threads</label>
+                                <input type="number" id="paypalThreads" min="1" max="50" value="10">
+                            </div>
+                            <div class="setting">
+                                <label for="paypalProxy">Proxy File</label>
+                                <input type="text" id="paypalProxy" placeholder="proxy.txt (optional)">
+                            </div>
+                            <div class="setting">
+                                <label for="paypalTimeout">Timeout (s)</label>
+                                <input type="number" id="paypalTimeout" min="5" max="60" value="30">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h4><i class="fas fa-bell"></i> Notifications</h4>
+                        <div class="notification-settings">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="paypalSaveHits" checked>
+                                <label for="paypalSaveHits">Save hits to file</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="paypalTelegram">
+                                <label for="paypalTelegram">Send Telegram notifications</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeModal()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-play"></i> Start Checking
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Similar modals for other checkers would follow -->
+    <!-- PrimeVideo Modal -->
+    <div class="modal" id="primevideoModal">
+        <!-- Modal content similar to PayPal modal -->
+    </div>
+    
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <!-- Settings modal content -->
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="clickSound1" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3"></audio>
+    <audio id="clickSound2" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3"></audio>
+    <audio id="clickSound3" src="https://assets.mixkit.co/sfx/preview/mixkit-plastic-bubble-click-1124.mp3"></audio>
+    <audio id="clickSound4" src="https://assets.mixkit.co/sfx/preview/mixkit-modern-technology-select-312.mp3"></audio>
+    <audio id="clickSound5" src="https://assets.mixkit.co/sfx/preview/mixkit-game-ball-tap-2073.mp3"></audio>
+    <audio id="successSound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3"></audio>
+    <audio id="errorSound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
+    <audio id="notificationSound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"></audio>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script src="animations.js"></script>
+    <script src="checkers.js"></script>
+    <script src="ai-bot.js"></script>
+    <script src="matrix-rain.js"></script>
+</body>
+</html>
